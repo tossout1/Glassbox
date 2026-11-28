@@ -15,9 +15,4 @@ fi
 export GLASSBOX_BIND="${GLASSBOX_BIND:-0.0.0.0:5000}"
 export GLASSBOX_TRUSTED_HOSTS="${GLASSBOX_TRUSTED_HOSTS:-localhost,127.0.0.1}"
 
-exec "$gunicorn_bin" \
-    --bind "$GLASSBOX_BIND" \
-    --workers 1 \
-    --threads 8 \
-    --timeout 60 \
-    wsgi:app
+exec "gunicorn" --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 300 wsgi:app
